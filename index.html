@@ -103,11 +103,12 @@ vec3 palette(float t) {
 }
 
 void main() {
-    float s = max(res.y, res.x / 1.15);
-    vec2 uv = (gl_FragCoord.xy - 0.5 * res) / s;
+    // 自适应各种比例的屏幕：取较紧的一边，保证树与文字完整可见，同时填满其中一个方向
+    float fit = min(res.y / 1.04, res.x / 1.24);
+    vec2 uv = (gl_FragCoord.xy - 0.5 * res) / fit;
     uv /= zoom;
     uv += parallax;
-    uv.y += 0.10;
+    uv.y += 0.11;
 
     float t = time;
 
